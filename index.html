@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cubiwood</title>
+  <meta name="description" content="Twenty woods, each cut into one cube. Turn them, oil them and see what is inside.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="./assets/index-CzptYtfC.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BKgF8pTS.css">
+</head>
+<body>
+  <canvas id="stage" tabindex="0" aria-label="The wooden cube on its podium. Drag to turn it, or hold Shift and use the arrow keys."></canvas>
+  <p id="loading" role="status">Setting out the cubes</p>
+
+  <div id="ui" hidden>
+    <header>
+      <a class="brand" href="./" aria-label="Cubiwood, start again">cubiwood</a>
+      <button id="sound" type="button" aria-pressed="true">
+        <svg viewBox="0 0 24 16" aria-hidden="true"><rect x="1" y="5" width="3" height="6" rx="1.5"/><rect x="7" y="1" width="3" height="14" rx="1.5"/><rect x="13" y="4" width="3" height="8" rx="1.5"/><rect x="19" y="6" width="3" height="4" rx="1.5"/></svg>
+        <span>Music on</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="who" aria-live="polite">
+        <div class="swap">
+          <h1 id="name"></h1>
+          <p class="also"><i id="latin" lang="la"></i><span lang="tr" id="tr"></span></p>
+          <p id="note"></p>
+        </div>
+        <form class="controls" onsubmit="return false">
+          <fieldset>
+            <legend>Finish</legend>
+            <div class="seg">
+              <label><input type="radio" name="finish" value="raw"><span>Bare</span></label>
+              <label><input type="radio" name="finish" value="oil" checked><span>Oiled</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Shape</legend>
+            <div class="seg">
+              <label><input type="radio" name="form" value="cube" checked><span>Cube</span></label>
+              <label><input type="radio" name="form" value="bubble"><span>Bubble</span></label>
+              <label><input type="radio" name="form" value="die"><span>Die</span></label>
+            </div>
+          </fieldset>
+        </form>
+      </section>
+
+      <aside class="facts" aria-label="About this wood">
+        <div class="swap">
+          <div class="scale" id="hardness"><h2>Hardness</h2><p class="val"></p><div class="strip" aria-hidden="true"></div><p class="rank"></p></div>
+          <div class="scale" id="weight"><h2>Weight</h2><p class="val"></p><div class="strip" aria-hidden="true"></div><p class="rank"></p></div>
+          <dl>
+            <div><dt>Grows in</dt><dd id="origin"></dd></div>
+            <div><dt>Smell</dt><dd id="smell"></dd></div>
+            <div><dt>At the bench</dt><dd id="working"></dd></div>
+            <div><dt>Used for</dt><dd id="uses"></dd></div>
+            <div><dt>Sourcing</dt><dd id="sourcing"></dd></div>
+          </dl>
+        </div>
+      </aside>
+    </main>
+
+    <p id="face"></p>
+    <nav id="shelf" aria-label="The collection"></nav>
+  </div>
+  <noscript>Cubiwood needs JavaScript and WebGL to show the cubes.</noscript>
+</body>
+</html>
