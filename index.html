@@ -4,68 +4,74 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Cubiwood</title>
-  <meta name="description" content="Twenty woods, each cut into one cube. Turn them, oil them and see what is inside.">
+  <meta name="description" content="Woods, each cut into one cube. Turn them, oil them and see what is inside.">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="./assets/index-CsXnBvkL.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CrMzlAU_.css">
+  <script type="module" crossorigin src="./assets/index-DFXMT5SZ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CZY6iB9m.css">
 </head>
 <body>
-  <canvas id="stage" tabindex="0" aria-label="The wooden cube on its podium. Drag to turn it, or hold Shift and use the arrow keys."></canvas>
-  <p id="loading" role="status">Setting out the cubes</p>
+  <canvas id="stage" tabindex="0" data-t-label="stage"></canvas>
+  <p id="loading" role="status" data-t="loading">Setting out the cubes</p>
 
   <div id="ui" hidden>
     <header>
-      <a class="brand" href="./" aria-label="Cubiwood, start again">cubiwood</a>
+      <a class="brand" href="./" data-t-label="home">cubiwood</a>
+      <div class="tools">
+      <form class="seg" id="lang" role="group" data-t-label="language" onsubmit="return false">
+        <label title="English"><input type="radio" name="lang" value="en" aria-label="English"><span aria-hidden="true">EN</span></label>
+        <label title="Türkçe"><input type="radio" name="lang" value="tr" aria-label="Türkçe"><span aria-hidden="true">TR</span></label>
+      </form>
       <button id="sound" type="button" aria-pressed="true">
         <svg viewBox="0 0 24 16" aria-hidden="true"><rect x="1" y="5" width="3" height="6" rx="1.5"/><rect x="7" y="1" width="3" height="14" rx="1.5"/><rect x="13" y="4" width="3" height="8" rx="1.5"/><rect x="19" y="6" width="3" height="4" rx="1.5"/></svg>
         <span>Music on</span>
       </button>
+      </div>
     </header>
 
     <main>
       <section class="who" aria-live="polite">
         <div class="swap">
           <h1 id="name"></h1>
-          <p class="also"><i id="latin" lang="la"></i><span lang="tr" id="tr"></span></p>
+          <p class="also"><i id="latin" lang="la"></i><span id="other"></span></p>
           <p id="note"></p>
         </div>
         <form class="controls" onsubmit="return false">
           <fieldset>
-            <legend>Finish</legend>
+            <legend data-t="finish">Finish</legend>
             <div class="seg">
-              <label><input type="radio" name="finish" value="raw"><span>Bare</span></label>
-              <label><input type="radio" name="finish" value="oil" checked><span>Oiled</span></label>
+              <label><input type="radio" name="finish" value="raw"><span data-t="raw">Bare</span></label>
+              <label><input type="radio" name="finish" value="oil" checked><span data-t="oil">Oiled</span></label>
             </div>
           </fieldset>
           <fieldset>
-            <legend>Shape</legend>
+            <legend data-t="shape">Shape</legend>
             <div class="seg">
-              <label><input type="radio" name="form" value="cube" checked><span>Cube</span></label>
-              <label><input type="radio" name="form" value="bubble"><span>Bubble</span></label>
-              <label><input type="radio" name="form" value="die"><span>Die</span></label>
+              <label><input type="radio" name="form" value="cube" checked><span data-t="cube">Cube</span></label>
+              <label><input type="radio" name="form" value="bubble"><span data-t="bubble">Bubble</span></label>
+              <label><input type="radio" name="form" value="die"><span data-t="die">Die</span></label>
             </div>
           </fieldset>
         </form>
       </section>
 
-      <aside class="facts" aria-label="About this wood">
+      <aside class="facts" data-t-label="facts">
         <div class="swap">
-          <div class="scale" id="hardness"><h2>Hardness</h2><p class="val"></p><div class="strip" aria-hidden="true"></div><p class="rank"></p></div>
-          <div class="scale" id="weight"><h2>Weight</h2><p class="val"></p><div class="strip" aria-hidden="true"></div><p class="rank"></p></div>
+          <div class="scale" id="hardness"><h2 data-t="hardness">Hardness</h2><p class="val"></p><div class="strip" aria-hidden="true"></div><p class="rank"></p></div>
+          <div class="scale" id="weight"><h2 data-t="weight">Weight</h2><p class="val"></p><div class="strip" aria-hidden="true"></div><p class="rank"></p></div>
           <dl>
-            <div><dt>Grows in</dt><dd id="origin"></dd></div>
-            <div><dt>Smell</dt><dd id="smell"></dd></div>
-            <div><dt>At the bench</dt><dd id="working"></dd></div>
-            <div><dt>Used for</dt><dd id="uses"></dd></div>
-            <div><dt>Sourcing</dt><dd id="sourcing"></dd></div>
+            <div><dt data-t="origin">Grows in</dt><dd id="origin"></dd></div>
+            <div><dt data-t="smell">Smell</dt><dd id="smell"></dd></div>
+            <div><dt data-t="working">At the bench</dt><dd id="working"></dd></div>
+            <div><dt data-t="uses">Used for</dt><dd id="uses"></dd></div>
+            <div><dt data-t="sourcing">Sourcing</dt><dd id="sourcing"></dd></div>
           </dl>
         </div>
       </aside>
     </main>
 
     <p id="face"></p>
-    <nav id="shelf" aria-label="The collection"></nav>
+    <nav id="shelf" data-t-label="collection"></nav>
   </div>
-  <noscript>Cubiwood needs JavaScript and WebGL to show the cubes.</noscript>
+  <noscript>Cubiwood needs JavaScript and WebGL to show the cubes. Küpleri görmek için JavaScript ve WebGL gerekir.</noscript>
 </body>
 </html>
